@@ -55,9 +55,11 @@ def test_resolve_model_alias_maps_intelligence_presets():
     assert _resolve_model_alias("auto", None) == ("auto", None)
 
 
-def test_resolve_image_model_alias_maps_openai_names_to_auto():
-    assert _resolve_image_model_alias("gpt-image-1") == "auto"
-    assert _resolve_image_model_alias("chatgpt-image") == "auto"
+def test_resolve_image_model_alias_pins_openai_names_to_verified_image_model():
+    assert _resolve_image_model_alias("gpt-image-1") == "gpt-5-5-thinking"
+    assert _resolve_image_model_alias("chatgpt-image") == "gpt-5-5-thinking"
+    assert _resolve_image_model_alias("dall-e-3") == "gpt-5-5-thinking"
+    assert _resolve_image_model_alias("dall-e-2") == "gpt-5-5-thinking"
     assert _resolve_image_model_alias("gpt-5-5") == "gpt-5-5"
 
 

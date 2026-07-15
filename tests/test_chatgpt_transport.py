@@ -261,6 +261,25 @@ def test_build_image_payload_uses_picture_hint_and_multimodal_attachment():
     assert "history_and_training_disabled" not in payload
 
 
+def test_build_image_payload_uses_verified_gpt_5_5_high_route():
+    transport = ChatGPTWebTransport(
+        ChatGPTAuthConfig(
+            access_token="fake",
+            captured_request_json={
+                "model": "gpt-5-6-thinking",
+                "thinking_effort": "extended",
+            },
+        )
+    )
+
+    payload = transport.build_image_payload(
+        ImageRequest(prompt="generate a product badge", model="gpt-5-5-thinking")
+    )
+
+    assert payload["model"] == "gpt-5-5-thinking"
+    assert payload["thinking_effort"] == "extended"
+
+
 def test_build_chat_payload_uploads_image_bytes_for_multimodal_message(monkeypatch):
     transport = ChatGPTWebTransport(ChatGPTAuthConfig(access_token="fake"))
 

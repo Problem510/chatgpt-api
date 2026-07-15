@@ -4453,10 +4453,10 @@ def _resolve_model_alias(model: str, explicit_effort: str | None) -> tuple[str, 
 
 def _resolve_image_model_alias(model: str) -> str:
     aliases = {
-        "gpt-image-1": "auto",
-        "dall-e-3": "auto",
-        "dall-e-2": "auto",
-        "chatgpt-image": "auto",
+        "gpt-image-1": "gpt-5-5-thinking",
+        "dall-e-3": "gpt-5-5-thinking",
+        "dall-e-2": "gpt-5-5-thinking",
+        "chatgpt-image": "gpt-5-5-thinking",
     }
     return aliases.get(model, model)
 

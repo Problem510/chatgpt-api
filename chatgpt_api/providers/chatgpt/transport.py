@@ -361,6 +361,8 @@ class ChatGPTWebTransport:
             "force_parallel_switch": template.get("force_parallel_switch", "auto"),
             "messages": [_image_message_to_chatgpt(request.prompt, uploaded_files)],
         }
+        if request.model == "gpt-5-5-thinking":
+            payload["thinking_effort"] = "extended"
         return payload
 
     def _upload_file(
