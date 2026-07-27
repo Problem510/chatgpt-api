@@ -1,0 +1,140 @@
+---
+import { CATEGORIES, DISCLAIMER, NAV, SITE, SOCIALS } from '../consts';
+
+const year = new Date().getFullYear() + 543; // พ.ศ.
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <strong>{SITE.name}</strong>
+      <p>{SITE.tagline}</p>
+      <ul class="socials">
+        {
+          SOCIALS.map((s) => (
+            <li>
+              <a href={s.href} rel="me noopener">
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav aria-labelledby="foot-nav">
+      <h2 id="foot-nav">เมนู</h2>
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="foot-cat">
+      <h2 id="foot-cat">หมวดหมู่</h2>
+      <ul>
+        {
+          CATEGORIES.map((c) => (
+            <li>
+              <a href={`/category/${c.slug}/`}>{c.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap footer-legal">
+    <p class="disclaimer">⚠️ {DISCLAIMER}</p>
+    <p class="copy">
+      © {year} {SITE.author} · <a href="/rss.xml">RSS</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-sunken);
+    padding-block: 3rem 2rem;
+    font-size: 0.92rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.25rem;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 46rem) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+
+  .footer-about strong {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+  }
+  .footer-about p {
+    color: var(--text-muted);
+    margin: 0.4rem 0 1rem;
+    max-width: 34ch;
+  }
+
+  h2 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: 0 0 0.75rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .socials {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .footer-legal {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .disclaimer {
+    color: var(--text-faint);
+    font-size: 0.83rem;
+    line-height: 1.7;
+    max-width: 78ch;
+    margin: 0 0 0.75rem;
+  }
+  .copy {
+    color: var(--text-faint);
+    font-size: 0.83rem;
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES } from '../../consts';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: {
+      category,
+      posts: posts
+        .filter((p) => p.data.category === category.slug)
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+};
+
+const { category, posts } = Astro.props;
+---
+
+<Base title={category.label} description={category.blurb}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">หมวดหมู่</p>
+      <h1>{category.label}</h1>
+      <p class="lede">{category.blurb}</p>
+    </header>
+
+    <nav class="filters" aria-label="กรองตามหมวดหมู่">
+      <a class="tag" href="/blog/">ทั้งหมด</a>
+      {
+        CATEGORIES.map((c) => (
+          <a
+            class="tag"
+            href={`/category/${c.slug}/`}
+            aria-current={c.slug === category.slug ? 'page' : undefined}
+          >
+            {c.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      posts.length === 0 ? (
+        <p class="empty">ยังไม่มีบทความในหมวดนี้ เดี๋ยวมาเขียนให้ครับ</p>
+      ) : (
+        <ul class="post-grid">
+          {posts.map((post) => (
+            <li>
+              <PostCard
+                href={`/blog/${post.id}/`}
+                title={post.data.title}
+                description={post.data.description}
+                pubDate={post.data.pubDate}
+                category={post.data.category}
+                cover={post.data.cover}
+                coverAlt={post.data.coverAlt}
+              />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    margin-bottom: 1.75rem;
+  }
+  .page-head h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .filters [aria-current='page'] {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .post-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .empty {
+    color: var(--text-muted);
+  }
+</style>

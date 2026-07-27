@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import GalleryGrid from '../components/Gallery.astro';
+---
+
+<Base
+  title="เบื้องหลังพอร์ต"
+  description="รูปจากโต๊ะทำงาน กราฟที่จำไม่ลืม และชีวิตนอกตลาดหุ้น"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">อัลบั้มภาพ</p>
+      <h1>เบื้องหลังพอร์ต</h1>
+      <p class="lede">
+        โต๊ะที่ผมนั่ง กราฟที่ผมเคยเจ็บมาแล้ว และชีวิตที่ไม่ได้มีแค่ตัวเลขสีเขียวสีแดง
+        — กดที่รูปเพื่อดูขนาดเต็ม
+      </p>
+    </header>
+
+    <GalleryGrid />
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-head h1 {
+    margin-bottom: 0.5rem;
+  }
+</style>

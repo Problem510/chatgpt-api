@@ -1,0 +1,295 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { DISCLAIMER, SITE, categoryOf } from '../../consts';
+import { formatThaiDate } from '../../utils/date';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+};
+
+const { post } = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+
+const cat = categoryOf(post.data.category);
+const readingMinutes = Math.max(1, Math.round(remarkPluginFrontmatter?.['minutesRead'] ?? 0)) || null;
+
+// บทความอื่นในหมวดเดียวกัน
+const related = (
+  await getCollection(
+    'posts',
+    ({ data, id }) => !data.draft && data.category === post.data.category && id !== post.id,
+  )
+)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const toc = headings.filter((h) => h.depth === 2);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  ...(post.data.updatedDate && { dateModified: post.data.updatedDate.toISOString() }),
+  author: { '@type': 'Person', name: SITE.author },
+  publisher: { '@type': 'Person', name: SITE.author },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
+};
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  image={post.data.cover ?? '/images/og-default.jpg'}
+>
+  <article class="wrap wrap--narrow post">
+    <header class="post-head">
+      <div class="post-meta">
+        {cat && <a class="tag" href={`/category/${cat.slug}/`}>{cat.label}</a>}
+        <time datetime={post.data.pubDate.toISOString()}>
+          {formatThaiDate(post.data.pubDate)}
+        </time>
+        {readingMinutes && <span>· อ่าน {readingMinutes} นาที</span>}
+      </div>
+
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+
+      {
+        post.data.updatedDate && (
+          <p class="updated">
+            อัปเดตล่าสุด {formatThaiDate(post.data.updatedDate)}
+          </p>
+        )
+      }
+    </header>
+
+    {
+      post.data.cover && (
+        <figure class="cover">
+          <img src={post.data.cover} alt={post.data.coverAlt ?? ''} />
+          {post.data.coverAlt && <figcaption>{post.data.coverAlt}</figcaption>}
+        </figure>
+      )
+    }
+
+    {
+      toc.length > 2 && (
+        <nav class="toc" aria-label="สารบัญ">
+          <p>ในบทความนี้</p>
+          <ol>
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      post.data.tags.length > 0 && (
+        <ul class="tags">
+          {post.data.tags.map((t) => (
+            <li class="tag">#{t}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <aside class="signoff">
+      <p><strong>— {SITE.author}</strong></p>
+      <p>
+        ถ้าอ่านแล้วมีอะไรอยากคุย <a href="/contact/">ทักมาได้เลยครับ</a> ผมตอบเองทุกข้อความ
+      </p>
+    </aside>
+
+    <p class="disclaimer">⚠️ {DISCLAIMER}</p>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="wrap related">
+        <h2>เรื่องอื่นในหมวด {cat?.label}</h2>
+        <ul>
+          {related.map((r) => (
+            <li>
+              <PostCard
+                href={`/blog/${r.id}/`}
+                title={r.data.title}
+                description={r.data.description}
+                pubDate={r.data.pubDate}
+                category={r.data.category}
+                cover={r.data.cover}
+                coverAlt={r.data.coverAlt}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Base>
+
+<style>
+  .post-head {
+    margin-bottom: 2rem;
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-faint);
+    margin-bottom: 1.1rem;
+  }
+  .post-head h1 {
+    margin-bottom: 0.75rem;
+  }
+  .updated {
+    font-size: 0.85rem;
+    color: var(--text-faint);
+    margin: 0.75rem 0 0;
+  }
+
+  .cover {
+    margin: 0 0 2.5rem;
+  }
+  .cover img {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .cover figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text-faint);
+    text-align: center;
+  }
+
+  .toc {
+    margin: 0 0 2.5rem;
+    padding: 1.15rem 1.4rem;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .toc p {
+    margin: 0 0 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .toc ol {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.93rem;
+  }
+  .toc a {
+    text-decoration: none;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+
+  /* เนื้อหาบทความ */
+  .prose {
+    max-width: var(--measure);
+  }
+  .prose :global(img) {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-block: 2rem;
+  }
+  .prose :global(h2) {
+    padding-top: 0.5rem;
+  }
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    margin-block: 1.75rem;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.8rem;
+    text-align: start;
+  }
+  .prose :global(th) {
+    background: var(--bg-sunken);
+    font-weight: 600;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.35rem;
+  }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+  }
+
+  .signoff {
+    margin-top: 3rem;
+    padding: 1.5rem 1.75rem;
+    border-inline-start: 3px solid var(--accent);
+    background: var(--bg-sunken);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .signoff p {
+    margin: 0;
+  }
+  .signoff p + p {
+    margin-top: 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+
+  .disclaimer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: var(--text-faint);
+  }
+
+  .related {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .related h2 {
+    margin-top: 0;
+  }
+  .related ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+</style>

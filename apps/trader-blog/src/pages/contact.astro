@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, SOCIALS } from '../consts';
+---
+
+<Base
+  title="ทักทาย"
+  description="อยากถามอะไร อยากเล่าเรื่องพอร์ตตัวเอง หรืออยากทักมาเฉย ๆ ก็ยินดีครับ"
+>
+  <div class="wrap wrap--narrow">
+    <header class="page-head">
+      <p class="eyebrow">ร่วมชุมชน</p>
+      <h1>มาแชร์ประสบการณ์กันครับ</h1>
+      <p class="lede">
+        ที่นี่ไม่มีใครสอนใคร มีแต่คนที่กำลังเดินอยู่เหมือนกัน
+        เอาไม้ที่เทรดมาเล่า เอาเทคนิคมาแบ่ง หรือมาเตือนกันว่าจุดไหนควรถอย
+        — ผมอ่านและตอบเองทุกข้อความครับ
+      </p>
+    </header>
+
+    <section class="channels">
+      <h2>ช่องทางที่ทักได้</h2>
+      <ul>
+        {
+          SOCIALS.map((s) => (
+            <li>
+              <a href={s.href} rel="me noopener">
+                <strong>{s.label}</strong>
+                <span>{s.href.replace(/^mailto:|^https?:\/\//, '')}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ask">
+      <h2>มาแชร์อะไรกันดี</h2>
+      <ul class="yes">
+        <li>ไม้ที่เทรดมา ทั้งที่ได้และที่เจ๊ง — กับเหตุผลและผลลัพธ์</li>
+        <li>เทคนิคที่คุณใช้จริง หรือเครื่องมือที่ช่วยตัวคุณ</li>
+        <li>จุดเสี่ยงที่คุณเห็น — เตือนกันเรื่องนี้ดีมาก</li>
+        <li>อ่านบทความไหนแล้วงง หรือมีคำถามเพิ่มเติม</li>
+        <li>หัวข้อที่อยากให้ผมเขียนถึง</li>
+        <li>เจอข้อมูลผิดในบทความ — บอกได้เลย ผมแก้ให้ทันที</li>
+      </ul>
+
+      <h2>เรื่องที่ผมตอบไม่ได้</h2>
+      <ul class="no">
+        <li>
+          <strong>"ตัวนี้เข้าได้ไหม" / "ควรซื้อหุ้นอะไรดี"</strong>
+          <span>
+            ผมไม่ใช่ผู้แนะนำการลงทุนที่มีใบอนุญาต
+            พอร์ตและความเสี่ยงของแต่ละคนต่างกัน ผมชี้เป้าให้ไม่ได้
+          </span>
+        </li>
+        <li>
+          <strong>ขอให้ช่วยบริหารพอร์ต / ที่ปรึกษาอยากได้ค่าตอบแทน</strong>
+          <span>เรื่องนี้ต้องมีใบอนุญาต และถ้าผมทำ เชื่อถือของบล็อกก็จบทันที</span>
+        </li>
+      </ul>
+    </section>
+
+    <aside class="signoff">
+      <p>
+        ปล. ถ้าทักมาแล้วผมยังไม่ตอบเกินหนึ่งสัปดาห์ ทักซ้ำได้เลยครับ ไม่ถือว่ารบกวน
+        — {SITE.author}
+      </p>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    margin-bottom: 2.5rem;
+  }
+  .page-head h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  .channels ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .channels a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    text-decoration: none;
+    color: var(--text);
+    transition:
+      border-color 0.18s ease,
+      transform 0.18s ease;
+  }
+  .channels a:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .channels span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+
+  .ask {
+    margin-top: 3rem;
+  }
+  .ask ul {
+    margin: 0 0 2rem;
+    padding-inline-start: 1.2rem;
+    max-width: var(--measure);
+  }
+  .ask .yes li {
+    margin-bottom: 0.4rem;
+  }
+  .ask .no {
+    list-style: none;
+    padding: 0;
+  }
+  .ask .no li {
+    padding: 1rem 1.25rem;
+    border-inline-start: 3px solid var(--border-strong);
+    background: var(--bg-sunken);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 0.75rem;
+  }
+  .ask .no strong {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .ask .no span {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .signoff {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+  .signoff p {
+    margin: 0;
+  }
+</style>
