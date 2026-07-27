@@ -1,0 +1,301 @@
+---
+import { getCollection } from 'astro:content';
+
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { CATEGORIES, SITE } from '../consts';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const [featured, ...rest] = posts;
+const recent = rest.slice(0, 6);
+---
+
+<Base>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">ชุมชนคนเทรด · ไม่มีคอร์สขาย</p>
+      <h1>{SITE.tagline}</h1>
+      <p class="lede">
+        ผมยังไม่กล้าบอกว่าตัวเองสำเร็จครับ ผมเลยไม่เปิดคอร์สสอนใคร
+        ที่นี่ผมแค่จดทุกไม้ที่เทรด — ซื้อเพราะอะไร ขายเพราะอะไร แล้วผลออกมายังไง
+        ทั้งไม้ที่ได้และไม้ที่เจ๊ง แล้วชวนพี่ ๆ น้อง ๆ มาแชร์ของตัวเองบ้าง
+        ว่าจุดไหนควรไปต่อ จุดไหนควรหยุด
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/blog/why-this-blog/">เริ่มอ่านจากเรื่องนี้</a>
+        <a class="btn btn--ghost" href="/contact/">มาร่วมชุมชน</a>
+      </div>
+    </div>
+
+    <figure class="hero-photo">
+      {/* เปลี่ยนเป็นรูปคุณได้ที่ public/images/profile/hero.jpg */}
+      <img
+        src="/images/profile/hero.jpg"
+        alt={`${SITE.author} ที่โต๊ะทำงาน`}
+        width="720"
+        height="900"
+        onerror="this.closest('figure').dataset.empty='true'"
+      />
+      <figcaption>รอรูปจริงมาลงตรงนี้</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap start-here">
+    <h2>เริ่มอ่านจากตรงไหนดี</h2>
+    <ul class="cat-grid">
+      {
+        CATEGORIES.map((c) => (
+          <li>
+            <a href={`/category/${c.slug}/`}>
+              <strong>{c.label}</strong>
+              <span>{c.blurb}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    featured && (
+      <section class="wrap block">
+        <div class="block-head">
+          <h2>บันทึกล่าสุด</h2>
+          <a href="/blog/">ดูทั้งหมด →</a>
+        </div>
+
+        <PostCard
+          featured
+          href={`/blog/${featured.id}/`}
+          title={featured.data.title}
+          description={featured.data.description}
+          pubDate={featured.data.pubDate}
+          category={featured.data.category}
+          cover={featured.data.cover}
+          coverAlt={featured.data.coverAlt}
+        />
+
+        {recent.length > 0 && (
+          <ul class="post-grid">
+            {recent.map((post) => (
+              <li>
+                <PostCard
+                  href={`/blog/${post.id}/`}
+                  title={post.data.title}
+                  description={post.data.description}
+                  pubDate={post.data.pubDate}
+                  category={post.data.category}
+                  cover={post.data.cover}
+                  coverAlt={post.data.coverAlt}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    )
+  }
+
+  <section class="wrap promise">
+    <h2>กติกาของที่นี่</h2>
+    <ol>
+      <li>
+        <strong>ไม่มีใครสอนใคร เราแชร์กัน</strong>
+        <span>
+          พี่ที่อยู่ในตลาดมา 20 ปี กับน้องที่เพิ่งเปิดพอร์ตเดือนแรก
+          ต่างมีของที่อีกฝ่ายไม่มี
+        </span>
+      </li>
+      <li>
+        <strong>เล่าไม้ที่เจ๊งได้โดยไม่ต้องอาย</strong>
+        <span>ที่นี่ไม่มีใครหัวเราะเยาะใคร เพราะทุกคนเคยผ่านมาแล้วทั้งนั้น</span>
+      </li>
+      <li>
+        <strong>เตือนความเสี่ยงกัน มากกว่าปลุกใจให้เข้าหนัก</strong>
+        <span>คำถามที่ดีที่สุดคือ "จุดไหนควรไปต่อ จุดไหนควรหยุด" ไม่ใช่ "ตัวไหนจะขึ้น"</span>
+      </li>
+      <li>
+        <strong>ไม่มีการันตี ไม่มีชี้เป้า ไม่มีคอร์สขาย</strong>
+        <span>ถ้าวันไหนที่นี่เริ่มขายอะไร แปลว่ามันไม่ใช่ที่เดิมแล้ว</span>
+      </li>
+    </ol>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="/contact/">มาร่วมแชร์ประสบการณ์</a>
+      <a class="btn btn--ghost" href="/gallery/">ดูเบื้องหลังพอร์ต →</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    padding-block: clamp(1rem, 3vw, 2.5rem) clamp(3rem, 7vw, 5rem);
+  }
+  @media (max-width: 52rem) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero h1 {
+    margin-bottom: 1rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero-photo {
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: linear-gradient(150deg, var(--accent-soft), var(--bg-sunken));
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-items: center;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    grid-area: 1 / 1;
+  }
+  .hero-photo figcaption {
+    grid-area: 1 / 1;
+    color: var(--text-faint);
+    font-size: 0.9rem;
+    display: none;
+  }
+  /* ถ้ายังไม่มีไฟล์รูป ให้โชว์กรอบเปล่าแทนไอคอนรูปแตก */
+  .hero-photo[data-empty='true'] img {
+    display: none;
+  }
+  .hero-photo[data-empty='true'] figcaption {
+    display: block;
+  }
+
+  section.block,
+  section.start-here,
+  section.promise {
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .block-head h2 {
+    margin: 0;
+  }
+  .block-head a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .start-here h2,
+  .promise h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .cat-grid,
+  .post-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .cat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .post-grid {
+    margin-top: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .cat-grid a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    text-decoration: none;
+    color: var(--text);
+    transition:
+      border-color 0.18s ease,
+      transform 0.18s ease;
+  }
+  .cat-grid a:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .cat-grid strong {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+  }
+  .cat-grid span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .promise ol {
+    list-style: none;
+    counter-reset: promise;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+    max-width: var(--measure);
+  }
+  .promise li {
+    counter-increment: promise;
+    position: relative;
+    padding-inline-start: 2.75rem;
+  }
+  .promise li::before {
+    content: counter(promise);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.15rem;
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .promise strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    margin-bottom: 0.15rem;
+  }
+  .promise span {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+</style>

@@ -1,0 +1,299 @@
+---
+import Base from '../layouts/Base.astro';
+import { DISCLAIMER, SITE } from '../consts';
+---
+
+<Base
+  title="เกี่ยวกับฉัน"
+  description="ผมเป็นใคร ทำไมถึงเขียนบล็อกนี้ และคุณจะได้อ่านอะไรที่นี่"
+>
+  <div class="wrap wrap--narrow">
+    <header class="page-head">
+      <p class="eyebrow">เกี่ยวกับฉัน</p>
+      <h1>สวัสดีครับ ผม {SITE.author}</h1>
+      <p class="lede">
+        ผมเป็นคนที่เคยลำบากมาก่อนจริง ๆ ทุกวันนี้ก็ยังไม่กล้าเรียกตัวเองว่า
+        "เทรดเดอร์ที่ประสบความสำเร็จ" ผมเลยไม่เปิดคอร์สสอนใคร
+        แต่อยากชวนทุกคนมาเรียนรู้และแชร์ประสบการณ์จริงไปด้วยกัน
+      </p>
+    </header>
+
+    <figure class="portrait">
+      {/* ใส่รูปคุณที่ public/images/profile/about.jpg */}
+      <img
+        src="/images/profile/about.jpg"
+        alt={`รูป ${SITE.author}`}
+        width="1200"
+        height="800"
+        onerror="this.closest('figure').dataset.empty='true'"
+      />
+      <figcaption>รอรูปหน้าตรงมาลงตรงนี้</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>ผมมาจากจุดที่ต่ำมาก</h2>
+      <p>
+        ผมไม่ได้เริ่มต้นจากครอบครัวที่มีเงินให้ลองผิดลองถูก ช่วงที่หนักที่สุดของชีวิต
+        ผมเคยต้อง[เล่าเหตุการณ์จริง เช่น นับเหรียญว่าพอค่ารถกลับบ้านไหม /
+        ทำงานสามที่พร้อมกันเพื่อส่งเงินกลับบ้าน]
+      </p>
+      <p>
+        ช่วงเวลานั้นสอนผมเรื่องเดียวที่ติดตัวมาจนถึงทุกวันนี้ —
+        <strong>เงินทุกบาทมันหนักแค่ไหน</strong>
+      </p>
+      <p>
+        เงินก้อนแรกที่ผมเอาเข้าตลาดหุ้น ไม่ใช่ "เงินเย็น" แบบที่ในหนังสือบอกให้ใช้หรอกครับ
+        มันคือเงินที่ผมกัดฟันเก็บมา[ระยะเวลา] และผมก็เสียมันไป[จำนวน]ภายใน[ระยะเวลา]
+      </p>
+
+      <h2>ทุกวันนี้ผมก็ยังไม่กล้าพูดว่าสำเร็จ</h2>
+      <p>
+        ไม่ใช่การถ่อมตัวให้ดูดีนะครับ แต่ผมรู้ตัวจริง ๆ ว่ายังไม่ถึงจุดนั้น
+        ผมยังมีเดือนที่พอร์ตติดลบ ยังมีไม้ที่ตัดสินใจผิด
+        และยังมีวันที่นั่งมองกราฟแล้วไม่รู้จะทำยังไงเหมือนกัน
+      </p>
+      <p>
+        สิ่งเดียวที่ผมทำมาตลอดคือ <strong>จดทุกอย่างที่เกิดขึ้น</strong> — ซื้อเพราะอะไร
+        ขายเพราะอะไร วันนั้นรู้สึกยังไง แล้วผลออกมาเป็นแบบไหน บล็อกนี้ก็คือสมุดเล่มนั้น
+        ที่ผมเปิดให้คนอื่นอ่าน
+      </p>
+      <blockquote>
+        <p>
+          สิ่งที่แพงที่สุดในตลาดหุ้น ไม่ใช่ค่าคอมมิชชั่น
+          แต่คืออีโก้ที่ไม่ยอมรับว่าเราคิดผิด
+        </p>
+      </blockquote>
+
+      <h2>ทำไมผมถึงไม่เปิดคอร์สสอน</h2>
+      <p>
+        มีคนถามหลายครั้งว่าทำไมไม่เปิดคอร์ส ทั้งที่มันทำเงินได้ดีกว่าเยอะ
+        คำตอบง่ายมากครับ — <strong>เพราะผมยังไม่เก่งพอที่จะเก็บเงินคุณ</strong>
+      </p>
+      <p>
+        การรับเงินใครมาสอน มันควรมาพร้อมความมั่นใจว่าสิ่งที่เราสอนใช้ได้จริงในระยะยาว
+        ผมยังไม่มีความมั่นใจระดับนั้น ผมเลยเลือกอีกทาง คือเอาทุกอย่างที่เรียนรู้มาวางไว้ตรงนี้ให้อ่านฟรี
+      </p>
+
+      <h2>ผมอยากให้ที่นี่เป็นชุมชน ไม่ใช่ห้องเรียน</h2>
+      <p>
+        ผมอยากให้ที่นี่เป็นที่ของคนที่กำลังเดินอยู่ ไม่ใช่ห้องที่มีคนยืนสอนอยู่หน้าห้อง
+        ใครมีเทคนิคอะไรก็เอามาแบ่ง ใครเห็นจุดเสี่ยงตรงไหนก็เตือนกัน
+        แล้วมาช่วยกันตอบคำถามที่สำคัญที่สุดว่า <em>"ตรงไหนควรไปต่อ และตรงไหนควรหยุด"</em>
+      </p>
+      <p>
+        ผมเชื่อว่าคนที่รอดในตลาดนี้ระยะยาว ส่วนใหญ่ไม่ได้รอดคนเดียว
+        แต่รอดเพราะมีคนคอยเตือนตอนกำลังจะทำอะไรโง่ ๆ
+      </p>
+    </div>
+
+    <section class="facts">
+      <h2>ข้อมูลตรง ๆ</h2>
+      <dl>
+        <div>
+          <dt>อยู่ในตลาดตั้งแต่</dt>
+          <dd>ปี [25XX] — รวม [X] ปี</dd>
+        </div>
+        <div>
+          <dt>สไตล์การเทรด</dt>
+          <dd>[เช่น Swing Trade ถือ 2 สัปดาห์ – 3 เดือน เน้น Trend Following]</dd>
+        </div>
+        <div>
+          <dt>ตลาดที่เล่น</dt>
+          <dd>[เช่น หุ้นไทย SET/mai เป็นหลัก]</dd>
+        </div>
+        <div>
+          <dt>เครื่องมือที่ใช้</dt>
+          <dd>[เช่น TradingView, Efin, Excel ที่ทำเอง]</dd>
+        </div>
+        <div>
+          <dt>อาชีพหลัก</dt>
+          <dd>[อาชีพ] — เทรดเป็นงานเสริมที่จริงจัง</dd>
+        </div>
+        <div>
+          <dt>งานอดิเรก</dt>
+          <dd>[งานอดิเรก 1–2 อย่าง]</dd>
+        </div>
+      </dl>
+      <p class="note">
+        ช่องที่อยู่ในวงเล็บเหลี่ยม รอเติมข้อมูลจริงของคุณ —
+        อย่าใส่ตัวเลขที่พิสูจน์ไม่ได้ เพราะในวงการนี้มีคนตรวจสอบเสมอ
+      </p>
+    </section>
+
+    <section class="two-col">
+      <div class="col col--yes">
+        <h2>ที่นี่มีอะไร</h2>
+        <ul>
+          <li>บันทึกการเทรดจริง ทั้งไม้ที่ได้และไม้ที่เจ๊ง</li>
+          <li>เครื่องมือที่ผมใช้จริง ไม่ใช่ที่อ่านมาแล้วไม่เคยลอง</li>
+          <li>เรื่องจิตวิทยา ความกลัว ความโลภ และการทนเห็นเงินหายไปต่อหน้า</li>
+          <li>พื้นที่ให้ทุกคนมาแชร์เทคนิคและเตือนจุดเสี่ยงให้กัน</li>
+        </ul>
+      </div>
+      <div class="col col--no">
+        <h2>ที่นี่ไม่มีอะไร</h2>
+        <ul>
+          <li>คอร์สเรียน หรือกลุ่มเสียเงิน</li>
+          <li>คำแนะนำว่าให้ซื้อหุ้นตัวไหน</li>
+          <li>พอร์ตที่โชว์แต่ไม้กำไร</li>
+          <li>สูตรลับ หรือวิธีที่ "การันตี" ว่าได้</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>มาเดินไปด้วยกันไหมครับ</h2>
+      <p>
+        ไม่ว่าคุณจะเพิ่งเปิดพอร์ตเดือนแรก หรืออยู่ในตลาดมา 20 ปี
+        คุณมีของที่คนอื่นในนี้ไม่มีแน่นอน มาแชร์กันครับ
+      </p>
+      <div class="cta-actions">
+        <a class="btn btn--primary" href="/contact/">มาร่วมชุมชน</a>
+        <a class="btn btn--ghost" href="/blog/">อ่านบันทึกล่าสุด</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">⚠️ {DISCLAIMER}</p>
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    margin-bottom: 2rem;
+  }
+  .page-head h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .portrait {
+    margin: 0 0 3rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: linear-gradient(150deg, var(--accent-soft), var(--bg-sunken));
+    aspect-ratio: 3 / 2;
+    display: grid;
+    place-items: center;
+  }
+  .portrait img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .portrait figcaption {
+    grid-area: 1 / 1;
+    display: none;
+    color: var(--text-faint);
+    font-size: 0.9rem;
+  }
+  .portrait[data-empty='true'] img {
+    display: none;
+  }
+  .portrait[data-empty='true'] figcaption {
+    display: block;
+  }
+
+  .prose {
+    max-width: var(--measure);
+  }
+
+  .facts {
+    margin-top: 3.5rem;
+    padding: 1.75rem 1.9rem 1.5rem;
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .facts h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.25rem;
+  }
+  .facts dl {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .facts dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.15rem;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 0.98rem;
+  }
+  .facts .note {
+    margin: 1.5rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-faint);
+  }
+
+  .two-col {
+    margin-top: 3.5rem;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .col {
+    padding: 1.5rem 1.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+  }
+  .col h2 {
+    margin: 0 0 0.9rem;
+    font-size: 1.15rem;
+  }
+  .col ul {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .col--yes {
+    border-inline-start: 3px solid var(--profit);
+  }
+  .col--no {
+    border-inline-start: 3px solid var(--loss);
+  }
+
+  .cta {
+    margin-top: 3.5rem;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .cta h2 {
+    margin-top: 0;
+  }
+  .cta p {
+    color: var(--text-muted);
+    max-width: 48ch;
+    margin-inline: auto;
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+
+  .disclaimer {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: var(--text-faint);
+  }
+</style>
